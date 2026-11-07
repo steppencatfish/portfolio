@@ -145,20 +145,17 @@ h1, h2, h3, p {
 	right: 0;
 	z-index: 100;
 	height: var(--header-height);
-	/* наверху страницы меню прозрачное, чтобы не закрывать градиент главного экрана */
-	background: transparent;
-	border-bottom: 1px solid transparent;
-	transition: border-color var(--transition), background-color var(--transition);
-}
-
-/* класс добавляется скриптом, когда страницу прокрутили;
-   второе правило — когда на телефоне открыто меню */
-.header.is-scrolled,
-.header:has(.nav.is-open) {
-	background: rgba(22, 22, 26, 0.8);
+	/* полупрозрачный тёмный фон с размытием — меню всегда отделено от страницы */
+	background: rgba(22, 22, 26, 0.75);
 	backdrop-filter: blur(12px);
 	-webkit-backdrop-filter: blur(12px);
-	border-bottom-color: var(--border);
+	border-bottom: 1px solid var(--border);
+	transition: background-color var(--transition);
+}
+
+/* класс добавляется скриптом, когда страницу прокрутили, — фон становится плотнее */
+.header.is-scrolled {
+	background: rgba(22, 22, 26, 0.9);
 }
 
 .header__inner {
