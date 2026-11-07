@@ -1,7 +1,7 @@
 /* =========================================================
    НАСТРОЙКИ: цвета и размеры.
-   Чтобы сменить акцентный цвет (например, на бирюзовый #2dd4bf),
-   поменяйте --accent и --accent-hover.
+   Чтобы сменить акцентный цвет, поменяйте --accent, --accent-hover
+   и --accent-rgb (тот же цвет, но числами — для полупрозрачности).
    ========================================================= */
 :root {
 	--bg: #16161a;            /* фон страницы — тёмно-серый */
@@ -10,9 +10,12 @@
 	--border: #2e2e37;        /* тонкие рамки */
 	--text: #ececf1;          /* основной текст */
 	--text-muted: #9a9aa8;    /* второстепенный текст */
-	--accent: #8b5cf6;        /* акцентный цвет — фиолетовый */
-	--accent-hover: #a78bfa;
-	--accent-soft: rgba(139, 92, 246, 0.14); /* полупрозрачный акцент для подложек */
+	--accent: #ff8a3d;        /* акцентный цвет — оранжевый */
+	--accent-hover: #ffa766;
+	--accent-rgb: 255, 138, 61; /* тот же #ff8a3d, записанный числами R, G, B */
+	--accent-2-rgb: 236, 72, 120; /* второй цвет градиента — малиновый */
+	--on-accent: #1b1209;     /* тёмный текст на оранжевых кнопках — так лучше читается */
+	--accent-soft: rgba(var(--accent-rgb), 0.14); /* полупрозрачный акцент для подложек */
 
 	--radius: 16px;
 	--header-height: 68px;
@@ -99,12 +102,12 @@ h1, h2, h3, p {
 
 .btn--primary {
 	background: var(--accent);
-	color: #fff;
+	color: var(--on-accent);
 }
 
 .btn--primary:hover {
 	background: var(--accent-hover);
-	box-shadow: 0 8px 24px rgba(139, 92, 246, 0.35);
+	box-shadow: 0 8px 24px rgba(var(--accent-rgb), 0.35);
 }
 
 .btn--ghost {
@@ -142,15 +145,19 @@ h1, h2, h3, p {
 	right: 0;
 	z-index: 100;
 	height: var(--header-height);
+	/* наверху страницы меню прозрачное, чтобы не закрывать градиент главного экрана */
+	background: transparent;
+	border-bottom: 1px solid transparent;
+	transition: border-color var(--transition), background-color var(--transition);
+}
+
+/* класс добавляется скриптом, когда страницу прокрутили;
+   второе правило — когда на телефоне открыто меню */
+.header.is-scrolled,
+.header:has(.nav.is-open) {
 	background: rgba(22, 22, 26, 0.8);
 	backdrop-filter: blur(12px);
 	-webkit-backdrop-filter: blur(12px);
-	border-bottom: 1px solid transparent;
-	transition: border-color var(--transition);
-}
-
-/* класс добавляется скриптом, когда страницу прокрутили */
-.header.is-scrolled {
 	border-bottom-color: var(--border);
 }
 
@@ -224,6 +231,39 @@ h1, h2, h3, p {
 	min-height: 100vh;
 	min-height: 100svh;
 	padding: calc(var(--header-height) + 40px) 0 60px;
+	position: relative;
+	isolation: isolate; /* декоративные слои ниже остаются внутри главного экрана */
+	overflow: hidden;
+	/* Градиент: тёплое оранжевое пятно справа сверху, малиновое — слева снизу,
+	   а под ними — фон чуть светлее и теплее остального сайта */
+	background:
+		radial-gradient(ellipse 60% 60% at 85% 25%, rgba(var(--accent-rgb), 0.30), transparent 70%),
+		radial-gradient(ellipse 55% 55% at 5% 95%, rgba(var(--accent-2-rgb), 0.20), transparent 70%),
+		linear-gradient(160deg, #241b18 0%, #1c181b 50%, #19171b 100%);
+	border-bottom: 1px solid var(--border);
+}
+
+/* Лёгкая сетка из точек поверх градиента, которая растворяется к краям */
+.hero::before {
+	content: '';
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+	background-size: 26px 26px;
+	-webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+	mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+}
+
+/* Светящаяся линия по нижнему краю — отделяет главный экран от остального сайта */
+.hero::after {
+	content: '';
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: -1px;
+	height: 2px;
+	background: linear-gradient(90deg, transparent, rgba(var(--accent-2-rgb), 0.8) 30%, var(--accent) 60%, transparent);
 }
 
 .hero__inner {
@@ -240,14 +280,14 @@ h1, h2, h3, p {
 	flex-shrink: 0;
 }
 
-/* мягкое фиолетовое свечение за фото */
+/* мягкое свечение акцентного цвета за фото */
 .hero__photo::before {
 	content: '';
 	position: absolute;
 	inset: -20px;
 	z-index: -1;
 	border-radius: 50%;
-	background: radial-gradient(circle, rgba(139, 92, 246, 0.35), transparent 70%);
+	background: radial-gradient(circle, rgba(var(--accent-rgb), 0.35), transparent 70%);
 }
 
 .hero__photo img {
@@ -342,7 +382,7 @@ h1, h2, h3, p {
 }
 
 .skill-group:hover {
-	border-color: rgba(139, 92, 246, 0.5);
+	border-color: rgba(var(--accent-rgb), 0.5);
 	background: var(--bg-card-hover);
 	transform: translateY(-4px);
 }
@@ -401,7 +441,7 @@ h1, h2, h3, p {
 }
 
 .project-card:hover {
-	border-color: rgba(139, 92, 246, 0.5);
+	border-color: rgba(var(--accent-rgb), 0.5);
 	transform: translateY(-6px);
 	box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
 }
@@ -415,7 +455,7 @@ h1, h2, h3, p {
 	aspect-ratio: 16 / 9;
 	object-fit: cover;
 	background:
-		radial-gradient(circle at 30% 20%, rgba(139, 92, 246, 0.35), transparent 60%),
+		radial-gradient(circle at 30% 20%, rgba(var(--accent-rgb), 0.35), transparent 60%),
 		linear-gradient(135deg, #24242c, #1a1a20);
 	border-bottom: 1px solid var(--border);
 	color: var(--accent-hover);
@@ -538,19 +578,19 @@ h1, h2, h3, p {
 	padding: 26px 28px;
 	background: var(--accent);
 	border-color: var(--accent);
-	color: #fff;
+	color: var(--on-accent);
 }
 
 .contact--main:hover {
 	background: var(--accent-hover);
 	border-color: var(--accent-hover);
-	box-shadow: 0 12px 32px rgba(139, 92, 246, 0.35);
+	box-shadow: 0 12px 32px rgba(var(--accent-rgb), 0.35);
 }
 
 .contact--main .tg-icon {
 	width: 36px;
 	height: 36px;
-	color: #fff;
+	color: var(--on-accent);
 }
 
 .contact--main .contact__label {
@@ -558,7 +598,8 @@ h1, h2, h3, p {
 }
 
 .contact--main .contact__value {
-	color: rgba(255, 255, 255, 0.85);
+	color: var(--on-accent);
+	opacity: 0.75;
 }
 
 /* ========== Футер ========== */
