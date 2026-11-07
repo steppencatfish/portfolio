@@ -271,29 +271,31 @@ h1, h2, h3, p {
 	text-align: center;
 }
 
+/* Круг с фото: рамка, оранжевое кольцо и свечение — на обёртке,
+   а всё, что выходит за круг, обрезается (overflow: hidden) */
 .hero__photo {
 	position: relative;
 	width: 200px;
 	flex-shrink: 0;
-}
-
-/* мягкое свечение акцентного цвета за фото */
-.hero__photo::before {
-	content: '';
-	position: absolute;
-	inset: -20px;
-	z-index: -1;
-	border-radius: 50%;
-	background: radial-gradient(circle, rgba(var(--accent-rgb), 0.35), transparent 70%);
-}
-
-.hero__photo img {
-	width: 100%;
 	aspect-ratio: 1;
-	object-fit: cover;
+	overflow: hidden;
 	border-radius: 50%;
 	border: 3px solid var(--bg-card);
-	box-shadow: 0 0 0 2px var(--accent);
+	box-shadow:
+		0 0 0 2px var(--accent),                 /* тонкое оранжевое кольцо */
+		0 0 60px 12px rgba(var(--accent-rgb), 0.25); /* мягкое свечение вокруг */
+}
+
+/* Сдвиг фото внутри круга: --photo-shift-x — вправо (минус — влево).
+   Картинка чуть больше круга, чтобы при сдвиге по краям не было пустоты. */
+.hero__photo img {
+	--photo-shift-x: 5px;
+	width: calc(100% + 10px);
+	max-width: none;
+	aspect-ratio: 1;
+	object-fit: cover;
+	margin-top: -5px;
+	margin-left: calc(-5px + var(--photo-shift-x));
 }
 
 .hero__text {
