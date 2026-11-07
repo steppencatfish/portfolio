@@ -13,7 +13,6 @@
 	--accent: #ff8a3d;        /* акцентный цвет — оранжевый */
 	--accent-hover: #ffa766;
 	--accent-rgb: 255, 138, 61; /* тот же #ff8a3d, записанный числами R, G, B */
-	--accent-2-rgb: 236, 72, 120; /* второй цвет градиента — малиновый */
 	--on-accent: #1b1209;     /* тёмный текст на оранжевых кнопках — так лучше читается */
 	--accent-soft: rgba(var(--accent-rgb), 0.14); /* полупрозрачный акцент для подложек */
 
@@ -231,11 +230,11 @@ h1, h2, h3, p {
 	position: relative;
 	isolation: isolate; /* декоративные слои ниже остаются внутри главного экрана */
 	overflow: hidden;
-	/* Градиент: тёплое оранжевое пятно справа сверху, малиновое — слева снизу,
+	/* Градиент: тёплое оранжевое пятно справа сверху, второе, слабее, — слева снизу,
 	   а под ними — фон чуть светлее и теплее остального сайта */
 	background:
 		radial-gradient(ellipse 60% 60% at 85% 25%, rgba(var(--accent-rgb), 0.30), transparent 70%),
-		radial-gradient(ellipse 55% 55% at 5% 95%, rgba(var(--accent-2-rgb), 0.20), transparent 70%),
+		radial-gradient(ellipse 55% 55% at 5% 95%, rgba(var(--accent-rgb), 0.16), transparent 70%),
 		linear-gradient(160deg, #241b18 0%, #1c181b 50%, #19171b 100%);
 	border-bottom: 1px solid var(--border);
 }
@@ -260,7 +259,7 @@ h1, h2, h3, p {
 	right: 0;
 	bottom: -1px;
 	height: 2px;
-	background: linear-gradient(90deg, transparent, rgba(var(--accent-2-rgb), 0.8) 30%, var(--accent) 60%, transparent);
+	background: linear-gradient(90deg, transparent, rgba(var(--accent-rgb), 0.6) 30%, var(--accent) 60%, transparent);
 }
 
 .hero__inner {
