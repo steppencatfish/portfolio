@@ -110,11 +110,13 @@ h1, h2, h3, p {
 }
 
 .btn--ghost {
+	background: var(--bg-card); /* тот же фон, что у карточек навыков */
 	border-color: var(--border);
 	color: var(--text);
 }
 
 .btn--ghost:hover {
+	background: var(--bg-card-hover);
 	border-color: var(--accent);
 	color: var(--accent-hover);
 }
