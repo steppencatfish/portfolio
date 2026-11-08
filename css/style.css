@@ -311,7 +311,7 @@ h1, h2, h3, p {
 .hero__name {
 	margin-bottom: 14px;
 	color: var(--accent-hover);
-	font-size: 17px; /* размер надписи «Привет, я …» */
+	font-size: 19px; /* размер надписи «Привет, я …» */
 	font-weight: 600;
 }
 
