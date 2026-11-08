@@ -109,14 +109,18 @@ h1, h2, h3, p {
 	box-shadow: 0 8px 24px rgba(var(--accent-rgb), 0.35);
 }
 
+/* «Стеклянная» кнопка: полупрозрачный белый фон, сквозь который
+   просвечивает то, что под ней, плюс лёгкое размытие */
 .btn--ghost {
-	background: var(--bg-card); /* тот же фон, что у карточек навыков */
-	border-color: var(--border);
+	background: rgba(255, 255, 255, 0.06);
+	border-color: rgba(255, 255, 255, 0.18);
 	color: var(--text);
+	backdrop-filter: blur(8px);
+	-webkit-backdrop-filter: blur(8px);
 }
 
 .btn--ghost:hover {
-	background: var(--bg-card-hover);
+	background: rgba(255, 255, 255, 0.1);
 	border-color: var(--accent);
 	color: var(--accent-hover);
 }
