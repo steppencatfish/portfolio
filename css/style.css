@@ -164,14 +164,21 @@ h1, h2, h3, p {
 	height: 100%;
 }
 
+/* Логотип-ромашка слева в меню */
 .logo {
-	font-size: 20px;
-	font-weight: 800;
-	letter-spacing: -0.02em;
+	display: flex;
+	align-items: center;
 }
 
-.logo__dot {
-	color: var(--accent);
+.logo img {
+	width: 32px;
+	height: 32px;
+	transition: transform 0.6s ease;
+}
+
+/* при наведении ромашка плавно поворачивается */
+.logo:hover img {
+	transform: rotate(90deg);
 }
 
 .nav__list {
@@ -304,6 +311,7 @@ h1, h2, h3, p {
 .hero__name {
 	margin-bottom: 14px;
 	color: var(--accent-hover);
+	font-size: 17px; /* размер надписи «Привет, я …» */
 	font-weight: 600;
 }
 
