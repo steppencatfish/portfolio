@@ -378,6 +378,57 @@ h1, h2, h3, p {
 	color: var(--text);
 }
 
+/* Карточки «Почему со мной удобно» */
+.features {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 20px;
+	margin-top: 48px;
+}
+
+.feature {
+	padding: 26px;
+	background: var(--bg-card);
+	border: 1px solid var(--border);
+	border-radius: var(--radius);
+	transition: border-color var(--transition), transform var(--transition), background-color var(--transition);
+}
+
+.feature:hover {
+	border-color: rgba(var(--accent-rgb), 0.5);
+	background: var(--bg-card-hover);
+	transform: translateY(-4px);
+}
+
+/* иконка в оранжевом квадратике */
+.feature__icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 48px;
+	height: 48px;
+	margin-bottom: 18px;
+	border-radius: 12px;
+	background: var(--accent-soft);
+	color: var(--accent);
+}
+
+.feature__icon svg {
+	width: 24px;
+	height: 24px;
+}
+
+.feature__title {
+	margin-bottom: 8px;
+	font-size: 19px;
+	font-weight: 700;
+}
+
+.feature__text {
+	color: var(--text-muted);
+	font-size: 16px;
+}
+
 /* ========== Навыки ========== */
 .skills {
 	display: grid;
@@ -661,12 +712,14 @@ h1, h2, h3, p {
 
 /* Карточки: после появления возвращаем быстрые эффекты наведения */
 .js .skill-group.reveal.is-visible,
+.js .feature.reveal.is-visible,
 .js .project-card.reveal.is-visible {
 	transition: opacity 0.6s ease, transform var(--transition), border-color var(--transition),
 		background-color var(--transition), box-shadow var(--transition);
 }
 
-.js .skill-group.reveal.is-visible:hover { transform: translateY(-4px); }
+.js .skill-group.reveal.is-visible:hover,
+.js .feature.reveal.is-visible:hover { transform: translateY(-4px); }
 .js .project-card.reveal.is-visible:hover { transform: translateY(-6px); }
 
 /* ========== Телефон: меню-«бургер» (до 767px) ========== */
@@ -728,7 +781,8 @@ h1, h2, h3, p {
 	}
 
 	.skills,
-	.projects {
+	.projects,
+	.features {
 		grid-template-columns: repeat(2, 1fr);
 	}
 
