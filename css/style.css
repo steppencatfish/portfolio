@@ -292,7 +292,7 @@ h1, h2, h3, p {
    а всё, что выходит за круг, обрезается (overflow: hidden) */
 .hero__photo {
 	position: relative;
-	width: 200px;
+	width: 210px;
 	flex-shrink: 0;
 	aspect-ratio: 1;
 	overflow: hidden;
@@ -836,7 +836,7 @@ h1, h2, h3, p {
 	/* фото справа, текст слева */
 	.hero__photo {
 		order: 2;
-		width: 340px;
+		width: 357px;
 	}
 
 	.hero__buttons {
