@@ -296,18 +296,34 @@ h1, h2, h3, p {
 	box-shadow:
 		0 0 0 2px var(--accent),                 /* тонкое оранжевое кольцо */
 		0 0 60px 12px rgba(var(--accent-rgb), 0.25); /* мягкое свечение вокруг */
+	/* фото прижато к нижнему краю круга */
+	display: flex;
+	align-items: flex-end;
+	justify-content: center;
+	/* заливка круга — тот же тёмный цвет, что и фон на фото,
+	   чтобы вокруг уменьшенного фото не было видно границ */
+	background: #0d0b08;
 }
 
-/* Сдвиг фото внутри круга: --photo-shift-x — вправо (минус — влево).
-   Картинка чуть больше круга, чтобы при сдвиге по краям не было пустоты. */
+/* Настройки фото внутри круга:
+   --photo-scale   — размер фото относительно круга (1 = во весь круг);
+   --photo-shift-x — сдвиг вправо (минус — влево). */
 .hero__photo img {
+	--photo-scale: 0.94;
 	--photo-shift-x: 5px;
-	width: calc(100% + 10px);
-	max-width: none;
+	width: calc(100% * var(--photo-scale));
 	aspect-ratio: 1;
 	object-fit: cover;
-	margin-top: -5px;
-	margin-left: calc(-5px + var(--photo-shift-x));
+	transform: translateX(var(--photo-shift-x));
+	/* края фото слева, справа и сверху плавно растворяются в заливке круга */
+	-webkit-mask-image:
+		linear-gradient(to right, transparent, #000 10%, #000 90%, transparent),
+		linear-gradient(to bottom, transparent, #000 10%);
+	-webkit-mask-composite: source-in;
+	mask-image:
+		linear-gradient(to right, transparent, #000 10%, #000 90%, transparent),
+		linear-gradient(to bottom, transparent, #000 10%);
+	mask-composite: intersect;
 }
 
 .hero__text {
