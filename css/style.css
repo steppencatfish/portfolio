@@ -370,12 +370,8 @@ h1, h2, h3, p {
 	display: grid;
 	gap: 18px;
 	max-width: 760px;
-	color: var(--text-muted);
+	color: var(--text); /* оба абзаца одного цвета — это единый блок */
 	font-size: clamp(17px, 2vw, 19px);
-}
-
-.about p:first-child {
-	color: var(--text);
 }
 
 /* Карточки «Почему со мной удобно» */
