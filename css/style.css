@@ -78,6 +78,11 @@ h1, h2, h3, p {
 	color: var(--accent);
 }
 
+/* слово не разрывается переносом строки (например, по дефису) */
+.nowrap {
+	white-space: nowrap;
+}
+
 /* ========== Кнопки ========== */
 .btn {
 	display: inline-flex;
