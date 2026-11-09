@@ -309,7 +309,7 @@ h1, h2, h3, p {
    --photo-scale   — размер фото относительно круга (1 = во весь круг);
    --photo-shift-x — сдвиг вправо (минус — влево). */
 .hero__photo img {
-	--photo-scale: 0.94;
+	--photo-scale: 0.97;
 	--photo-shift-x: 5px;
 	width: calc(100% * var(--photo-scale));
 	aspect-ratio: 1;
