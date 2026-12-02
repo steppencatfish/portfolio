@@ -365,7 +365,7 @@ h1, h2, h3, p {
 
 /* ========== Разделы ========== */
 .section {
-	padding: 81px 0;
+	padding: 79px 0;
 }
 
 .section__title {
@@ -776,7 +776,7 @@ h1, h2, h3, p {
 	}
 
 	.section {
-		padding: 69px 0;
+		padding: 67.5px 0;
 	}
 }
 
@@ -811,7 +811,7 @@ h1, h2, h3, p {
 /* ========== Компьютер (от 1024px) ========== */
 @media (min-width: 1024px) {
 	.section {
-		padding: 102.5px 0;
+		padding: 100px 0;
 	}
 
 	.hero__inner {
