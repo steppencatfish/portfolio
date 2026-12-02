@@ -178,17 +178,57 @@
 		<!-- ========== 4. ПРОЕКТЫ ========== -->
 		<section class="section" id="projects">
 			<div class="container">
-				<h2 class="section__title reveal">Проекты (в разработке)</h2>
+				<h2 class="section__title reveal">Проекты</h2>
 
 				<div class="projects">
-
-					<!-- КАРТОЧКА ПРОЕКТА: чтобы добавить новый проект, скопируйте блок
-					     от <article> до </article> и поменяйте текст и ссылки.
-					     Чтобы поставить настоящий скриншот вместо заглушки, замените
-					     <div class="project-card__preview">…</div> на:
-					     <img class="project-card__preview" src="img/имя-файла.jpg" alt="Название проекта"> -->
 					<article class="project-card reveal">
-						<div class="project-card__preview" aria-hidden="true"><i data-lucide="coffee"></i></div>
+						<div class="project-card__preview">
+							<img src="img/projects/old-fox.jpg" alt="Главная страница — OLD FOX"
+								width="1200" height="675" loading="lazy" decoding="async">
+						</div>
+						<div class="project-card__body">
+							<h3 class="project-card__title">OLD FOX</h3>
+							<p class="project-card__desc">Демонстрационный сайт барбершопа с записью через форму и Telegram-бота.</p>
+							<ul class="tags">
+								<li>Node.js</li>
+								<li>SQLite</li>
+								<li>Telegram Bot API</li>
+							</ul>
+							<div class="project-card__links">
+								<a href="https://212.192.248.110:8443/" class="btn btn--small btn--primary"
+									target="_blank" rel="noopener" aria-label="Открыть сайт — OLD FOX (новая вкладка)">
+									Открыть сайт <span aria-hidden="true">↗</span>
+								</a>
+							</div>
+						</div>
+					</article>
+
+					<article class="project-card reveal">
+						<div class="project-card__preview">
+							<img src="img/projects/mindcare.jpg" alt="Главная страница — MindCare"
+								width="1200" height="675" loading="lazy" decoding="async">
+						</div>
+						<div class="project-card__body">
+							<h3 class="project-card__title">MindCare</h3>
+							<p class="project-card__desc">Сайт психолога с описанием консультаций, информацией о первой встрече и кнопкой записи.</p>
+							<ul class="tags">
+								<li>WordPress</li>
+								<li>CSS</li>
+							</ul>
+							<div class="project-card__links">
+								<a href="https://212.192.248.110/" class="btn btn--small btn--primary"
+									target="_blank" rel="noopener" aria-label="Открыть сайт — MindCare (новая вкладка)">
+									Открыть сайт <span aria-hidden="true">↗</span>
+								</a>
+							</div>
+						</div>
+					</article>
+
+					<article class="project-card reveal">
+						<div class="project-card__preview">
+							<img src="img/projects/coffeeshop.jpg" alt="Главная страница — Лендинг кофейни"
+								width="1200" height="675" loading="lazy" decoding="async">
+						</div>
 						<div class="project-card__body">
 							<h3 class="project-card__title">Лендинг кофейни</h3>
 							<p class="project-card__desc">Одностраничный сайт с меню, фотографиями, картой и кнопкой звонка.</p>
@@ -198,60 +238,10 @@
 								<li>JavaScript</li>
 							</ul>
 							<div class="project-card__links">
-								<a href="#" class="btn btn--small btn--primary" target="_blank" rel="noopener">Открыть</a>
-								<a href="#" class="btn btn--small btn--ghost" target="_blank" rel="noopener"><i class="devicon-github-original"></i>GitHub</a>
-							</div>
-						</div>
-					</article>
-					<!-- /КАРТОЧКА ПРОЕКТА -->
-
-					<article class="project-card reveal">
-						<div class="project-card__preview" aria-hidden="true"><i data-lucide="scissors"></i></div>
-						<div class="project-card__body">
-							<h3 class="project-card__title">Бот записи в барбершоп</h3>
-							<p class="project-card__desc">Telegram-бот: выбор услуги, даты и времени, уведомление мастеру.</p>
-							<ul class="tags">
-								<li>Python</li>
-								<li>aiogram</li>
-								<li>SQLite</li>
-							</ul>
-							<div class="project-card__links">
-								<a href="#" class="btn btn--small btn--primary" target="_blank" rel="noopener">Открыть</a>
-								<a href="#" class="btn btn--small btn--ghost" target="_blank" rel="noopener"><i class="devicon-github-original"></i>GitHub</a>
-							</div>
-						</div>
-					</article>
-
-					<article class="project-card reveal">
-						<div class="project-card__preview" aria-hidden="true"><i data-lucide="shopping-cart"></i></div>
-						<div class="project-card__body">
-							<h3 class="project-card__title">Интернет-магазин</h3>
-							<p class="project-card__desc">Каталог товаров с корзиной и оплатой.</p>
-							<ul class="tags">
-								<li>JavaScript</li>
-								<li>Node.js</li>
-								<li>PostgreSQL</li>
-							</ul>
-							<div class="project-card__links">
-								<a href="#" class="btn btn--small btn--primary" target="_blank" rel="noopener">Открыть</a>
-								<a href="#" class="btn btn--small btn--ghost" target="_blank" rel="noopener"><i class="devicon-github-original"></i>GitHub</a>
-							</div>
-						</div>
-					</article>
-
-					<article class="project-card reveal">
-						<div class="project-card__preview" aria-hidden="true"><i data-lucide="user-round"></i></div>
-						<div class="project-card__body">
-							<h3 class="project-card__title">Сайт частного специалиста</h3>
-							<p class="project-card__desc">Сайт психолога на WordPress: услуги, отзывы, онлайн-запись и SEO под Яндекс.</p>
-							<ul class="tags">
-								<li>WordPress</li>
-								<li>CSS</li>
-								<li>SEO</li>
-							</ul>
-							<div class="project-card__links">
-								<a href="#" class="btn btn--small btn--primary" target="_blank" rel="noopener">Открыть</a>
-								<a href="#" class="btn btn--small btn--ghost" target="_blank" rel="noopener"><i class="devicon-github-original"></i>GitHub</a>
+								<a href="https://steppencatfish.github.io/coffeeshop_landing_portfolio/" class="btn btn--small btn--primary"
+									target="_blank" rel="noopener" aria-label="Открыть сайт — Лендинг кофейни (новая вкладка)">
+									Открыть сайт <span aria-hidden="true">↗</span>
+								</a>
 							</div>
 						</div>
 					</article>
