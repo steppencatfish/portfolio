@@ -365,7 +365,12 @@ h1, h2, h3, p {
 
 /* ========== Разделы ========== */
 .section {
-	padding: 79px 0;
+	--section-padding: 79px;
+	padding: var(--section-padding) 0;
+}
+
+#about {
+	padding-top: calc(var(--section-padding) * 0.9);
 }
 
 .section__title {
@@ -776,7 +781,7 @@ h1, h2, h3, p {
 	}
 
 	.section {
-		padding: 67.5px 0;
+		--section-padding: 67.5px;
 	}
 }
 
@@ -811,7 +816,7 @@ h1, h2, h3, p {
 /* ========== Компьютер (от 1024px) ========== */
 @media (min-width: 1024px) {
 	.section {
-		padding: 100px 0;
+		--section-padding: 100px;
 	}
 
 	.hero__inner {
