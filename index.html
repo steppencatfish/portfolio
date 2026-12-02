@@ -10,20 +10,15 @@
 	<link rel="icon" href="img/favicon-32-outline.png" type="image/png" sizes="32x32">
 	<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 
-	<!-- Шрифт Manrope из Google Fonts -->
-	<link rel="preconnect" href="https://fonts.googleapis.com">
-	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+	<link rel="stylesheet" href="assets/vendor/manrope/manrope.css">
 
 	<!-- Иконки технологий (Devicon) -->
-	<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css">
+	<link rel="stylesheet" href="assets/vendor/devicon/devicon.css">
 
 	<!-- Наши стили -->
 	<link rel="stylesheet" href="css/modern-normalize.css">
 	<link rel="stylesheet" href="css/style.css">
 
-	<!-- Если JavaScript включён, помечаем страницу классом "js" — от этого зависят анимации появления -->
-	<script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
 
@@ -110,7 +105,7 @@
 		<!-- ========== 3. НАВЫКИ ========== -->
 		<section class="section" aria-labelledby="skills">
 			<div class="container">
-				<h2 class="section__title reveal" id="skills" style="scroll-margin-top: 24px">Навыки</h2>
+				<h2 class="section__title reveal" id="skills">Навыки</h2>
 
 				<div class="skills">
 					<div class="skill-group reveal">
@@ -147,7 +142,7 @@
 					<div class="skill-group reveal">
 						<h3 class="skill-group__title">Конструкторы и CMS</h3>
 						<ul class="skill-list">
-							<li><i class="devicon-wordpress-plain" style="color: #fff" aria-hidden="true"></i>WordPress</li>
+							<li><i class="devicon-wordpress-plain" aria-hidden="true"></i>WordPress</li>
 							<li><i data-lucide="layout-template"></i>Tilda</li>
 						</ul>
 					</div>
@@ -178,7 +173,7 @@
 		<!-- ========== 4. ПРОЕКТЫ ========== -->
 		<section class="section" aria-labelledby="projects">
 			<div class="container">
-				<h2 class="section__title reveal" id="projects" style="scroll-margin-top: 5px">Примеры работ</h2>
+				<h2 class="section__title reveal" id="projects">Примеры работ</h2>
 
 				<div class="projects">
 					<article class="project-card reveal">
@@ -318,7 +313,7 @@
 	</footer>
 
 	<!-- Иконки Lucide (для навыков, которых нет в Devicon) -->
-	<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+	<script src="assets/vendor/lucide/lucide.min.js"></script>
 	<!-- Наш скрипт: меню и анимации -->
 	<script src="js/main.js"></script>
 </body>

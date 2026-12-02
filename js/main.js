@@ -1,11 +1,7 @@
-// ===== 1. Рисуем иконки Lucide (превращаем <i data-lucide="..."> в картинки) =====
-if (window.lucide) {
-	lucide.createIcons();
-}
-
 // ===== 2. Меню-«бургер» на телефоне =====
 const burger = document.querySelector('.burger');
 const nav = document.querySelector('.nav');
+const header = document.querySelector('.header');
 
 function setMenu(open) {
 	nav.classList.toggle('is-open', open);
@@ -25,12 +21,14 @@ nav.querySelectorAll('a').forEach((link) => {
 
 // Закрываем меню клавишей Esc
 document.addEventListener('keydown', (event) => {
-	if (event.key === 'Escape') setMenu(false);
+	if (event.key === 'Escape' && burger.getAttribute('aria-expanded') === 'true') {
+		setMenu(false);
+		burger.focus();
+	}
 });
+header.classList.add('menu-ready');
 
 // ===== 3. Тонкая линия под меню, когда страницу прокрутили =====
-const header = document.querySelector('.header');
-
 function updateHeader() {
 	header.classList.toggle('is-scrolled', window.scrollY > 10);
 }
@@ -53,7 +51,7 @@ if ('IntersectionObserver' in window) {
 	}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
 
 	revealItems.forEach((item) => observer.observe(item));
-} else {
-	// очень старый браузер — просто показываем всё сразу
-	revealItems.forEach((item) => item.classList.add('is-visible'));
+	document.documentElement.classList.add('reveal-ready');
 }
+
+window.lucide?.createIcons();
