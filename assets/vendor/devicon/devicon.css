@@ -1,0 +1,125 @@
+/* Devicon 2.16.0 — значки, используемые в портфолио. Лицензия в LICENSE. */
+
+@font-face {
+	font-family:"devicon";
+	src:url("fonts/devicon-portfolio.ttf") format("truetype");
+	font-weight:normal;
+	font-style:normal;
+	font-display:block;
+}
+
+[class^=devicon-],[class*=" devicon-"] {
+	font-family:"devicon" !important;
+	speak:never;
+	font-style:normal;
+	font-weight:normal;
+	font-variant:normal;
+	text-transform:none;
+	line-height:1;
+	-webkit-font-smoothing:antialiased;
+	-moz-osx-font-smoothing:grayscale;
+}
+
+.devicon-css3-plain:before {
+	content:"";
+}
+
+.devicon-fastapi-plain:before {
+	content:"";
+}
+
+.devicon-figma-plain:before {
+	content:"";
+}
+
+.devicon-github-original:before {
+	content:"";
+}
+
+.devicon-git-plain:before {
+	content:"";
+}
+
+.devicon-html5-plain:before {
+	content:"";
+}
+
+.devicon-java-plain:before {
+	content:"";
+}
+
+.devicon-javascript-plain:before {
+	content:"";
+}
+
+.devicon-nodejs-plain:before {
+	content:"";
+}
+
+.devicon-postgresql-plain:before {
+	content:"";
+}
+
+.devicon-python-plain:before {
+	content:"";
+}
+
+.devicon-sqlite-plain:before {
+	content:"";
+}
+
+.devicon-wordpress-plain:before {
+	content:"";
+}
+
+.devicon-css3-plain.colored {
+	color:#3d8fc6;
+}
+
+.devicon-fastapi-plain.colored {
+	color:#009688;
+}
+
+.devicon-figma-plain.colored {
+	color:#f24e1e;
+}
+
+.devicon-git-plain.colored {
+	color:#f34f29;
+}
+
+.devicon-github-original.colored {
+	color:#181616;
+}
+
+.devicon-html5-plain.colored {
+	color:#e54d26;
+}
+
+.devicon-java-plain.colored {
+	color:#ea2d2e;
+}
+
+.devicon-javascript-plain.colored {
+	color:#f0db4f;
+}
+
+.devicon-nodejs-plain.colored {
+	color:#5fa04e;
+}
+
+.devicon-postgresql-plain.colored {
+	color:#336791;
+}
+
+.devicon-python-plain.colored {
+	color:#ffd845;
+}
+
+.devicon-sqlite-plain.colored {
+	color:#0f80cc;
+}
+
+.devicon-wordpress-plain.colored {
+	color:#494949;
+}

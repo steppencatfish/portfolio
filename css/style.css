@@ -365,7 +365,20 @@ h1, h2, h3, p {
 
 /* ========== Разделы ========== */
 .section {
-	padding: 80px 0;
+	--section-padding: 79px;
+	padding: var(--section-padding) 0;
+}
+
+#skills {
+	scroll-margin-top: 24px;
+}
+
+#projects {
+	scroll-margin-top: 5px;
+}
+
+#about {
+	padding-top: calc(var(--section-padding) * 0.9);
 }
 
 .section__title {
@@ -498,6 +511,10 @@ h1, h2, h3, p {
 }
 
 /* иконки Lucide — в акцентном цвете */
+.skill-list .devicon-wordpress-plain {
+	color: #fff;
+}
+
 .skill-list svg.lucide {
 	color: var(--accent-hover);
 	stroke-width: 1.8;
@@ -526,38 +543,27 @@ h1, h2, h3, p {
 	box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
 }
 
-/* Заглушка вместо картинки-превью (и место для настоящего скриншота) */
 .project-card__preview {
-	display: flex;
-	align-items: center;
-	justify-content: center;
 	width: 100%;
 	aspect-ratio: 16 / 9;
-	object-fit: cover;
-	background:
-		radial-gradient(circle at 30% 20%, rgba(var(--accent-rgb), 0.35), transparent 60%),
-		linear-gradient(135deg, #24242c, #1a1a20);
+	overflow: hidden;
+	background: var(--bg-card);
 	border-bottom: 1px solid var(--border);
-	color: var(--accent-hover);
 }
 
-.project-card__preview svg {
-	width: 56px;
-	height: 56px;
-	stroke-width: 1.4;
-	opacity: 0.85;
-	transition: transform var(--transition);
-}
-
-.project-card:hover .project-card__preview svg {
-	transform: scale(1.1);
+.project-card__preview img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: top;
 }
 
 .project-card__body {
 	display: flex;
 	flex-direction: column;
 	flex-grow: 1;
-	padding: 24px;
+	padding: 20px 24px;
 }
 
 .project-card__title {
@@ -567,7 +573,7 @@ h1, h2, h3, p {
 }
 
 .project-card__desc {
-	margin-bottom: 18px;
+	margin-bottom: 14px;
 	color: var(--text-muted);
 }
 
@@ -575,7 +581,7 @@ h1, h2, h3, p {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 8px;
-	margin-bottom: 22px;
+	margin-bottom: 18px;
 }
 
 .tags li {
@@ -713,39 +719,43 @@ h1, h2, h3, p {
 	color: var(--accent-hover);
 }
 
-/* ========== Появление блоков при прокрутке ==========
-   Работает только если включён JavaScript (класс .js на <html>),
-   иначе всё просто видно сразу. */
-.js .reveal {
+/* ========== Появление блоков при прокрутке ========== */
+.reveal-ready .reveal {
 	opacity: 0;
 	transform: translateY(24px);
 	transition: opacity 0.6s ease, transform 0.6s ease;
 }
 
-.js .reveal.is-visible {
+.reveal-ready .reveal.is-visible {
 	opacity: 1;
 	transform: none;
 }
 
 /* Карточки: после появления возвращаем быстрые эффекты наведения */
-.js .skill-group.reveal.is-visible,
-.js .feature.reveal.is-visible,
-.js .project-card.reveal.is-visible {
+.reveal-ready .skill-group.reveal.is-visible,
+.reveal-ready .feature.reveal.is-visible,
+.reveal-ready .project-card.reveal.is-visible {
 	transition: opacity 0.6s ease, transform var(--transition), border-color var(--transition),
 		background-color var(--transition), box-shadow var(--transition);
 }
 
-.js .skill-group.reveal.is-visible:hover,
-.js .feature.reveal.is-visible:hover { transform: translateY(-4px); }
-.js .project-card.reveal.is-visible:hover { transform: translateY(-6px); }
+.reveal-ready .skill-group.reveal.is-visible:hover,
+.reveal-ready .feature.reveal.is-visible:hover { transform: translateY(-4px); }
+.reveal-ready .project-card.reveal.is-visible:hover { transform: translateY(-6px); }
 
 /* ========== Телефон: меню-«бургер» (до 767px) ========== */
 @media (max-width: 767px) {
-	.burger {
+	.header:not(.menu-ready) .nav__list {
+		flex-wrap: wrap;
+		justify-content: flex-end;
+		gap: 4px 12px;
+	}
+
+	.menu-ready .burger {
 		display: block;
 	}
 
-	.nav {
+	.menu-ready .nav {
 		position: absolute;
 		top: var(--header-height);
 		left: 0;
@@ -766,19 +776,19 @@ h1, h2, h3, p {
 		transform: none;
 	}
 
-	.nav__list {
+	.menu-ready .nav__list {
 		flex-direction: column;
 		gap: 0;
 	}
 
-	.nav__link {
+	.menu-ready .nav__link {
 		display: block;
 		padding: 14px 0;
 		font-size: 18px;
 		border-bottom: 1px solid var(--border);
 	}
 
-	.nav__list li:last-child .nav__link {
+	.menu-ready .nav__list li:last-child .nav__link {
 		border-bottom: none;
 	}
 
@@ -787,7 +797,7 @@ h1, h2, h3, p {
 	}
 
 	.section {
-		padding: 64px 0;
+		--section-padding: 67.5px;
 	}
 }
 
@@ -822,7 +832,7 @@ h1, h2, h3, p {
 /* ========== Компьютер (от 1024px) ========== */
 @media (min-width: 1024px) {
 	.section {
-		padding: 110px 0;
+		--section-padding: 100px;
 	}
 
 	.hero__inner {
@@ -843,7 +853,8 @@ h1, h2, h3, p {
 		justify-content: flex-start;
 	}
 
-	.skills {
+	.skills,
+	.projects {
 		grid-template-columns: repeat(3, 1fr);
 	}
 
@@ -865,7 +876,7 @@ h1, h2, h3, p {
 		animation-duration: 0.01ms !important;
 	}
 
-	.js .reveal {
+	.reveal-ready .reveal {
 		opacity: 1;
 		transform: none;
 	}
