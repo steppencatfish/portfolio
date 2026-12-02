@@ -546,7 +546,7 @@ h1, h2, h3, p {
 	display: flex;
 	flex-direction: column;
 	flex-grow: 1;
-	padding: 24px;
+	padding: 20px 24px;
 }
 
 .project-card__title {
@@ -556,7 +556,7 @@ h1, h2, h3, p {
 }
 
 .project-card__desc {
-	margin-bottom: 18px;
+	margin-bottom: 14px;
 	color: var(--text-muted);
 }
 
@@ -564,7 +564,7 @@ h1, h2, h3, p {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 8px;
-	margin-bottom: 22px;
+	margin-bottom: 18px;
 }
 
 .tags li {
