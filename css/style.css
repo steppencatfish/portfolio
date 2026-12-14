@@ -504,6 +504,8 @@ h1, h2, h3, p {
 }
 
 .hero__inner {
+	position: relative;
+	top: -5px;
 	display: grid;
 	grid-template-columns: 1fr;
 	justify-items: center;
