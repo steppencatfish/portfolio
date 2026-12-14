@@ -63,6 +63,11 @@ if (gallery) {
 	const dialog = gallery.querySelector('.demo-gallery__dialog');
 	const preview = gallery.querySelector('.demo-gallery__preview');
 	const caption = gallery.querySelector('#demo-gallery-caption');
+	const stackCount = gallery.querySelector('.demo-gallery__count');
+	const mobileDeck = window.matchMedia('(max-width: 560px)');
+	let stackSwipe = null;
+	let ignoreSwipeClick = false;
+	stackCount.textContent = `1 / ${cards.length}`;
 	let selected = -1;
 	let swipeStart = null;
 	let stackAnimations = [];
@@ -95,6 +100,8 @@ if (gallery) {
 			stack.prepend(card);
 		}
 
+		const frontIndex = (cards.indexOf(stack.lastElementChild) + 1) % cards.length;
+		stackCount.textContent = `${frontIndex + 1} / ${cards.length}`;
 		if (restoreFocus) card.focus({ preventScroll: true });
 		if (!shouldAnimate) return;
 
@@ -106,12 +113,37 @@ if (gallery) {
 			const end = { transform: 'translate(0, 0)' };
 			const frames = item === card ? [
 				{ ...start, zIndex: 4 },
-				{ transform: `translate(${x * 0.45}px, ${y * 0.4 - 28}px)`, zIndex: 4, offset: 0.5 },
+				{ transform: `translate(${x * 0.45}px, ${y * 0.4 - (mobileDeck.matches ? 0 : 28)}px)`, zIndex: 4, offset: 0.5 },
 				{ ...end, zIndex: direction > 0 ? 4 : 0 },
 			] : [start, end];
 			return item.animate(frames, { duration: 380, easing: 'ease-in-out' });
 		});
 	}
+
+	stack.addEventListener('pointerdown', (event) => {
+		if (!event.isPrimary) return;
+		ignoreSwipeClick = false;
+		if (event.pointerType === 'touch') {
+			stackSwipe = { id: event.pointerId, x: event.clientX, y: event.clientY };
+		}
+	});
+	stack.addEventListener('pointercancel', (event) => {
+		if (stackSwipe?.id === event.pointerId) stackSwipe = null;
+	});
+	stack.addEventListener('pointerup', (event) => {
+		if (stackSwipe?.id !== event.pointerId) return;
+		const distance = event.clientX - stackSwipe.x;
+		const verticalDistance = event.clientY - stackSwipe.y;
+		stackSwipe = null;
+		if (Math.abs(distance) < 40 || Math.abs(distance) <= Math.abs(verticalDistance)) return;
+		ignoreSwipeClick = true;
+		stepStack(distance < 0 ? 1 : -1);
+	});
+	stack.addEventListener('click', (event) => {
+		if (!ignoreSwipeClick || event.detail === 0) return;
+		ignoreSwipeClick = false;
+		event.stopPropagation();
+	}, { capture: true });
 
 	cards.forEach((card, index) => {
 		card.addEventListener('click', () => selectDemo(index));

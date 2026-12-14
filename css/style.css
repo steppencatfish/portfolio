@@ -36,6 +36,7 @@
 	height: calc(var(--photo-height) + 46px);
 	margin-bottom: 14px;
 	isolation: isolate;
+	touch-action: pan-y pinch-zoom;
 }
 
 .demo-gallery__card {
@@ -112,15 +113,36 @@
 	margin-top: 14px;
 }
 
+.demo-gallery__count {
+	display: none;
+}
+
 @media (max-width: 560px) {
+	.demo-gallery__stack {
+		--photo-width: calc(100cqw - clamp(24px, 8cqw, 38px));
+		--photo-height: clamp(180px, 57vw, 320px);
+		height: var(--photo-height);
+	}
+
 	.demo-gallery__footer {
 		flex-direction: column;
-		gap: 8px;
+		gap: 12px;
 	}
 
 	.demo-gallery__footer .demo-gallery__actions {
 		order: -1;
-		align-self: flex-end;
+		align-self: stretch;
+		justify-content: center;
+		gap: 16px;
+	}
+
+	.demo-gallery__count {
+		display: inline-block;
+		min-width: 6ch;
+		color: var(--text-muted);
+		text-align: center;
+		font-size: 0.875rem;
+		font-variant-numeric: tabular-nums;
 	}
 }
 
