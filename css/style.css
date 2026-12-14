@@ -28,7 +28,8 @@
 }
 
 .gallery-loading .demo-gallery__stack,
-.gallery-loading .demo-gallery__footer .demo-gallery__actions {
+.gallery-reloading .demo-gallery__card:not(.is-loaded),
+:is(.gallery-loading, .gallery-reloading) .demo-gallery__footer .demo-gallery__actions {
 	visibility: hidden;
 }
 
@@ -62,7 +63,7 @@
 }
 
 .demo-gallery__card img,
-.gallery-loading .demo-gallery__card::before {
+.demo-gallery__card::before {
 	position: absolute;
 	inset: 0 auto auto 0;
 	width: var(--photo-width);
@@ -74,7 +75,8 @@
 	pointer-events: none;
 }
 
-.gallery-loading .demo-gallery__card::before {
+.gallery-loading .demo-gallery__card::before,
+.gallery-reloading .demo-gallery__card:not(.is-loaded)::before {
 	content: '';
 	visibility: visible;
 }

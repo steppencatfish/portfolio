@@ -28,8 +28,11 @@
 
 	<!-- Наши стили -->
 	<link rel="stylesheet" href="css/modern-normalize.css">
-	<script>document.documentElement.classList.add('gallery-loading');</script>
-	<link rel="stylesheet" href="css/style.css?v=gallery-frames">
+	<script>
+		const isGalleryReload = performance.getEntriesByType('navigation')[0]?.type === 'reload';
+		document.documentElement.classList.add(isGalleryReload ? 'gallery-reloading' : 'gallery-loading');
+	</script>
+	<link rel="stylesheet" href="css/style.css?v=gallery-reload">
 
 </head>
 <body>
@@ -441,6 +444,6 @@
 	<!-- Иконки Lucide (для навыков, которых нет в Devicon) -->
 	<script src="assets/vendor/lucide/lucide.min.js"></script>
 	<!-- Наш скрипт: меню и анимации -->
-	<script src="js/main.js?v=gallery-ready"></script>
+	<script src="js/main.js?v=gallery-reload"></script>
 </body>
 </html>

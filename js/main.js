@@ -74,12 +74,24 @@ if (gallery) {
 	const stackDuration = 490;
 	const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-	const thumbnails = [...stack.querySelectorAll('img')];
-	stack.setAttribute('aria-busy', 'true');
-	Promise.allSettled(thumbnails.map((image) => image.decode())).then(() => {
+	async function showThumbnails() {
+		const root = document.documentElement;
+		const thumbnails = cards.map((card) => card.querySelector('img').decode().catch(() => {}));
+		stack.setAttribute('aria-busy', 'true');
+		if (root.classList.contains('gallery-reloading')) {
+			for (const [index, ready] of thumbnails.entries()) {
+				await ready;
+				await new Promise((resolve) => requestAnimationFrame(resolve));
+				cards[index].classList.add('is-loaded');
+			}
+		} else {
+			await Promise.all(thumbnails);
+		}
 		stack.removeAttribute('aria-busy');
-		document.documentElement.classList.remove('gallery-loading');
-	});
+		root.classList.remove('gallery-loading', 'gallery-reloading');
+	}
+
+	showThumbnails();
 
 	function selectDemo(index) {
 		selected = (index + cards.length) % cards.length;
@@ -115,6 +127,7 @@ if (gallery) {
 	}
 
 	function stepStack(direction) {
+		if (stack.hasAttribute('aria-busy')) return;
 		queuedStackSteps += direction;
 		if (stackAnimations.length) {
 			updateStackSpeed();
