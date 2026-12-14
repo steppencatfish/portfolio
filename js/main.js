@@ -104,25 +104,12 @@ if (gallery) {
 			const y = startPositions[index].top - endPositions[index].top;
 			const start = { transform: `translate(${x}px, ${y}px)` };
 			const end = { transform: 'translate(0, 0)' };
-			const timing = { duration: 380, easing: 'ease-in-out' };
-			if (item !== card) return item.animate([start, end], timing);
-
-			if (direction < 0) {
-				const image = item.querySelector('img').getBoundingClientRect();
-				const exit = { transform: `translate(${-image.right}px, 0)`, offset: 0.68 };
-				return item.animate([
-					{ ...start, zIndex: 4, easing: 'ease-in' },
-					{ ...exit, zIndex: 4 },
-					{ ...exit, zIndex: -1, easing: 'ease-out' },
-					{ ...end, zIndex: -1 },
-				], { duration: 680 });
-			}
-
-			return item.animate([
+			const frames = item === card ? [
 				{ ...start, zIndex: 4 },
 				{ transform: `translate(${x * 0.45}px, ${y * 0.4 - 28}px)`, zIndex: 4, offset: 0.5 },
-				{ ...end, zIndex: 4 },
-			], timing);
+				{ ...end, zIndex: direction > 0 ? 4 : 0 },
+			] : [start, end];
+			return item.animate(frames, { duration: 380, easing: 'ease-in-out' });
 		});
 	}
 
