@@ -816,6 +816,24 @@ h1, h2, h3, p {
 	font-size: 0.875rem;
 }
 
+@media (min-width: 1024px) {
+	.project-card__title {
+		font-size: 20px;
+	}
+
+	.project-card__desc {
+		font-size: 1.0625rem;
+	}
+
+	.project-card .tags li {
+		font-size: 0.875rem;
+	}
+
+	.project-card__links .btn--small {
+		font-size: 1rem;
+	}
+}
+
 @media (max-width: 560px) {
 	.projects {
 		gap: 16px;
