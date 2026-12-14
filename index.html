@@ -46,7 +46,7 @@
 				<ul class="nav__list">
 					<li><a href="#about" class="nav__link">Обо мне</a></li>
 					<li><a href="#skills" class="nav__link">Технологии</a></li>
-					<li><a href="#projects" class="nav__link">Примеры работ</a></li>
+					<li><a href="#demo-gallery" class="nav__link">Макеты</a></li>
 					<li><a href="#contacts" class="nav__link">Контакты</a></li>
 				</ul>
 			</nav>
@@ -72,7 +72,7 @@
 							<svg class="tg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 4.3 18.6 20c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6 13.5l-4.9-1.5c-1.1-.3-1.1-1.1.2-1.6L20.5 3c.9-.3 1.7.2 1.4 1.3z"/></svg>
 							Написать в Telegram
 						</a>
-						<a href="#projects" class="btn btn--ghost">Примеры работ</a>
+						<a href="#demo-gallery" class="btn btn--ghost">Примеры работ</a>
 					</div>
 				</div>
 			</div>
@@ -183,6 +183,65 @@
 		</section>
 
 		<!-- ========== 4. ПРОЕКТЫ ========== -->
+		<section class="section demo-gallery" aria-labelledby="demo-gallery">
+			<div class="container">
+				<h2 class="section__title" id="demo-gallery">Наши макеты</h2>
+				<div class="demo-gallery__stack" aria-label="Макеты сайтов">
+					<button class="demo-gallery__card" type="button" aria-label="Открыть макет LumiBeauty">
+						<img src="img/demo-gallery/lumibeauty.webp" alt="LumiBeauty" loading="lazy" decoding="async">
+					</button>
+					<button class="demo-gallery__card" type="button" aria-label="Открыть макет PierceLab">
+						<img src="img/demo-gallery/piercelab.webp" alt="PierceLab" loading="lazy" decoding="async">
+					</button>
+					<button class="demo-gallery__card" type="button" aria-label="Открыть макет Lunelle">
+						<img src="img/demo-gallery/lunelle.webp" alt="Lunelle" loading="lazy" decoding="async">
+					</button>
+					<button class="demo-gallery__card" type="button" aria-label="Открыть макет Crafted.">
+						<img src="img/demo-gallery/crafted.webp" alt="Crafted." loading="lazy" decoding="async">
+					</button>
+					<button class="demo-gallery__card" type="button" aria-label="Открыть макет Veloura Spa">
+						<img src="img/demo-gallery/veloura-spa.webp" alt="Veloura Spa" loading="lazy" decoding="async">
+					</button>
+					<button class="demo-gallery__card" type="button" aria-label="Открыть макет Красная Лада">
+						<img src="img/demo-gallery/krasnaya-lada.webp" alt="Красная Лада" loading="lazy" decoding="async">
+					</button>
+					<button class="demo-gallery__card" type="button" aria-label="Открыть макет VELIN">
+						<img src="img/demo-gallery/velin.webp" alt="VELIN" loading="lazy" decoding="async">
+					</button>
+					<button class="demo-gallery__card" type="button" aria-label="Открыть макет Корсар">
+						<img src="img/demo-gallery/korsar.webp" alt="Корсар" loading="lazy" decoding="async">
+					</button>
+					<button class="demo-gallery__card" type="button" aria-label="Открыть макет Стриж и Цвет">
+						<img src="img/demo-gallery/strizh-i-tsvet.webp" alt="Стриж и Цвет" loading="lazy" decoding="async">
+					</button>
+					<button class="demo-gallery__card" type="button" aria-label="Открыть макет Ателье кожи">
+						<img src="img/demo-gallery/atelie-kozhi.webp" alt="Ателье кожи" loading="lazy" decoding="async">
+					</button>
+					<button class="demo-gallery__card" type="button" aria-label="Открыть макет Ласка">
+						<img src="img/demo-gallery/laska.webp" alt="Ласка" loading="lazy" decoding="async">
+					</button>
+				</div>
+				<div class="demo-gallery__toolbar demo-gallery__footer">
+					<p class="demo-disclaimer">*Все представленные макеты являются демо-концепциями, созданными исключительно для иллюстрации возможностей дизайна и функционала. Используемые названия, логотипы, адреса, контактные данные и сведения об организациях вымышлены и не имеют отношения к реальным компаниям или частным лицам. Любые совпадения случайны.</p>
+					<div class="demo-gallery__actions">
+						<button class="demo-gallery__control" type="button" data-stack-step="-1" aria-label="Предыдущий макет"><i data-lucide="arrow-left"></i></button>
+						<button class="demo-gallery__control" type="button" data-stack-step="1" aria-label="Следующий макет"><i data-lucide="arrow-right"></i></button>
+					</div>
+				</div>
+				<dialog class="demo-gallery__dialog" aria-labelledby="demo-gallery-caption">
+					<div class="demo-gallery__toolbar">
+						<p id="demo-gallery-caption" class="demo-gallery__status" aria-live="polite"></p>
+						<div class="demo-gallery__actions">
+							<button class="demo-gallery__control" type="button" data-demo-step="-1" aria-label="Предыдущий макет"><i data-lucide="arrow-left"></i></button>
+							<button class="demo-gallery__control" type="button" data-demo-step="1" aria-label="Следующий макет"><i data-lucide="arrow-right"></i></button>
+							<button class="demo-gallery__control" type="button" data-demo-close aria-label="Закрыть просмотр" autofocus><i data-lucide="x"></i></button>
+						</div>
+					</div>
+					<img class="demo-gallery__preview" src="img/demo-gallery/laska.webp" alt="Ласка" loading="lazy">
+				</dialog>
+			</div>
+		</section>
+
 		<section class="section" aria-labelledby="projects">
 			<div class="container">
 				<h2 class="section__title reveal" id="projects">Примеры работ</h2>
@@ -369,6 +428,6 @@
 	<!-- Иконки Lucide (для навыков, которых нет в Devicon) -->
 	<script src="assets/vendor/lucide/lucide.min.js"></script>
 	<!-- Наш скрипт: меню и анимации -->
-	<script src="js/main.js?v=daisy-violet"></script>
+	<script src="js/main.js?v=demo-deck"></script>
 </body>
 </html>
