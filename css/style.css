@@ -751,7 +751,7 @@ h1, h2, h3, p {
 
 .project-card__preview {
 	width: 100%;
-	aspect-ratio: 16 / 9;
+	aspect-ratio: 12 / 5;
 	overflow: hidden;
 	background: var(--bg-card);
 	border-bottom: 1px solid var(--border);
@@ -769,7 +769,7 @@ h1, h2, h3, p {
 	display: flex;
 	flex-direction: column;
 	flex-grow: 1;
-	padding: 20px 24px;
+	padding: 14px 18px;
 }
 
 .project-card__title {
@@ -779,7 +779,7 @@ h1, h2, h3, p {
 }
 
 .project-card__desc {
-	margin-bottom: 14px;
+	margin-bottom: 9px;
 	color: var(--text-muted);
 }
 
@@ -787,7 +787,7 @@ h1, h2, h3, p {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 8px;
-	margin-bottom: 18px;
+	margin-bottom: 12px;
 }
 
 .tags li {
@@ -812,15 +812,15 @@ h1, h2, h3, p {
 	}
 
 	.project-card__preview {
-		aspect-ratio: 2 / 1;
+		aspect-ratio: 5 / 2;
 	}
 
 	.project-card__body {
-		padding: 14px 16px;
+		padding: 10px 14px;
 	}
 
 	.project-card__desc {
-		margin-bottom: 10px;
+		margin-bottom: 7px;
 	}
 
 	.project-card .tags {
