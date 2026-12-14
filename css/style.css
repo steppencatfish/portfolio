@@ -106,7 +106,7 @@
 .demo-disclaimer {
 	max-width: 95ch;
 	color: var(--text-muted);
-	font-size: 0.75rem;
+	font-size: 0.6875rem;
 	line-height: 1.5;
 }
 
@@ -119,6 +119,10 @@
 }
 
 @media (max-width: 560px) {
+	.demo-disclaimer {
+		font-size: 0.625rem;
+	}
+
 	.demo-gallery__stack {
 		--photo-width: calc(100cqw - clamp(24px, 8cqw, 38px));
 		--photo-height: clamp(180px, 57vw, 320px);
