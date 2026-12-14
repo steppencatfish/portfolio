@@ -781,7 +781,7 @@ h1, h2, h3, p {
 }
 
 .project-card__desc {
-	margin-bottom: 8px;
+	margin-bottom: 9px;
 	color: var(--text-muted);
 	font-size: 0.9375rem;
 	line-height: 1.4;
@@ -791,7 +791,7 @@ h1, h2, h3, p {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 5px 6px;
-	margin-bottom: 8px;
+	margin-bottom: 9px;
 }
 
 .tags li {
@@ -845,7 +845,7 @@ h1, h2, h3, p {
 	}
 
 	.project-card__desc {
-		margin-bottom: 7px;
+		margin-bottom: 8px;
 	}
 }
 
