@@ -70,6 +70,8 @@ if (gallery) {
 	let selected = -1;
 	let swipeStart = null;
 	let stackAnimations = [];
+	let queuedStackSteps = 0;
+	const stackDuration = 490;
 	const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 	function selectDemo(index) {
@@ -85,13 +87,40 @@ if (gallery) {
 		selectDemo(selected + direction);
 	}
 
+	function updateStackSpeed() {
+		const playbackRate = Math.min(1 + Math.abs(queuedStackSteps) * 0.3, 3.4);
+		stackAnimations.forEach((animation) => animation.updatePlaybackRate(playbackRate));
+	}
+
+	function runStackQueue() {
+		while (queuedStackSteps && !stackAnimations.length) {
+			const direction = Math.sign(queuedStackSteps);
+			queuedStackSteps -= direction;
+			animateStackStep(direction);
+			if (!stackAnimations.length) continue;
+
+			updateStackSpeed();
+			Promise.allSettled(stackAnimations.map((animation) => animation.finished)).then(() => {
+				stackAnimations = [];
+				runStackQueue();
+			});
+		}
+	}
+
 	function stepStack(direction) {
+		queuedStackSteps += direction;
+		if (stackAnimations.length) {
+			updateStackSpeed();
+		} else {
+			runStackQueue();
+		}
+	}
+
+	function animateStackStep(direction) {
 		const card = direction > 0 ? stack.firstElementChild : stack.lastElementChild;
 		const restoreFocus = document.activeElement === card;
 		const shouldAnimate = !reducedMotion.matches;
 		const startPositions = shouldAnimate ? cards.map((item) => item.getBoundingClientRect().left) : [];
-		stackAnimations.forEach((animation) => animation.cancel());
-		stackAnimations = [];
 
 		if (direction > 0) {
 			stack.append(card);
@@ -111,7 +140,7 @@ if (gallery) {
 			const start = { transform: `translateX(${startPositions[index] - endPositions[index]}px)` };
 			const end = { transform: 'translateX(0)' };
 			if (item !== card) {
-				return item.animate([start, end], { duration: 560, easing: 'ease-in-out' });
+				return item.animate([start, end], { duration: stackDuration, easing: 'ease-in-out' });
 			}
 
 			// Меняем порядок слоёв в момент, когда карточка целиком скрыта за правым краем.
@@ -126,7 +155,7 @@ if (gallery) {
 				{ ...exit, zIndex: startLayer },
 				{ ...exit, zIndex: endLayer, easing: 'ease-out' },
 				{ ...end, zIndex: endLayer },
-			], { duration: 560 });
+			], { duration: stackDuration });
 		});
 	}
 
