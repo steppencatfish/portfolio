@@ -101,7 +101,7 @@ if (gallery) {
 	function selectDemo(index) {
 		selected = (index + cards.length) % cards.length;
 		const image = cards[selected].querySelector('img');
-		preview.src = image.src;
+		preview.src = image.dataset.fullSrc;
 		preview.alt = image.alt;
 		caption.textContent = `${selected + 1} / ${cards.length} · ${image.alt}`;
 		if (!dialog.open) dialog.showModal();
