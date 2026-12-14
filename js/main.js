@@ -2,16 +2,21 @@
 const burger = document.querySelector('.burger');
 const nav = document.querySelector('.nav');
 const header = document.querySelector('.header');
+let menuOpenedAt = null;
 
 function setMenu(open) {
+	menuOpenedAt = open ? window.scrollY : null;
 	nav.classList.toggle('is-open', open);
 	burger.setAttribute('aria-expanded', String(open));
 	burger.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
 }
 
-burger.addEventListener('click', () => {
-	const isOpen = burger.getAttribute('aria-expanded') === 'true';
-	setMenu(!isOpen);
+burger.addEventListener('click', () => setMenu(menuOpenedAt === null));
+
+document.addEventListener('click', (event) => {
+	if (menuOpenedAt !== null && !nav.contains(event.target) && !burger.contains(event.target)) {
+		setMenu(false);
+	}
 });
 
 // Закрываем меню, когда нажали на пункт
@@ -30,7 +35,11 @@ header.classList.add('menu-ready');
 
 // ===== 3. Тонкая линия под меню, когда страницу прокрутили =====
 function updateHeader() {
-	header.classList.toggle('is-scrolled', window.scrollY > 10);
+	const scrollY = window.scrollY;
+	header.classList.toggle('is-scrolled', scrollY > 10);
+	if (menuOpenedAt !== null && Math.abs(scrollY - menuOpenedAt) >= 64) {
+		setMenu(false);
+	}
 }
 
 updateHeader();
