@@ -125,7 +125,7 @@
 @media (max-width: 560px) {
 	.demo-disclaimer,
 	.footer__disclaimer {
-		font-size: 0.625rem;
+		font-size: 0.5625rem;
 	}
 
 	.demo-gallery__stack {
@@ -804,6 +804,28 @@ h1, h2, h3, p {
 	flex-wrap: wrap;
 	gap: 10px;
 	margin-top: auto; /* прижимает кнопки к низу карточки */
+}
+
+@media (max-width: 560px) {
+	.projects {
+		gap: 16px;
+	}
+
+	.project-card__preview {
+		aspect-ratio: 2 / 1;
+	}
+
+	.project-card__body {
+		padding: 14px 16px;
+	}
+
+	.project-card__desc {
+		margin-bottom: 10px;
+	}
+
+	.project-card .tags {
+		margin-bottom: 12px;
+	}
 }
 
 /* ========== Контакты ========== */
