@@ -147,8 +147,8 @@
 
 	.demo-gallery__stack {
 		--photo-width: calc(100cqw - clamp(24px, 8cqw, 38px));
-		--photo-height: clamp(180px, 57vw, 320px);
-		height: var(--photo-height);
+		--photo-height: calc(var(--photo-width) * 17 / 26);
+		height: auto;
 	}
 
 	.demo-gallery__footer {
@@ -1042,11 +1042,6 @@ h1, h2, h3, p {
 
 	.hero__inner {
 		gap: 32px;
-	}
-
-	.demo-gallery__card img {
-		object-fit: contain;
-		object-position: center;
 	}
 
 	.header:not(.menu-ready) .nav__list {
