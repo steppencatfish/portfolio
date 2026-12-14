@@ -50,8 +50,13 @@ if ('IntersectionObserver' in window) {
 		});
 	}, { threshold: 0, rootMargin: '0px 0px -12px 0px' });
 
-	revealItems.forEach((item) => observer.observe(item));
+	const observeReveals = () => revealItems.forEach((item) => observer.observe(item));
 	document.documentElement.classList.add('reveal-ready');
+	if (isPageReload) {
+		requestAnimationFrame(() => requestAnimationFrame(observeReveals));
+	} else {
+		observeReveals();
+	}
 }
 
 // ===== 5. Стопка демо-макетов и полноразмерный просмотр =====
