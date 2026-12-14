@@ -774,7 +774,7 @@ h1, h2, h3, p {
 
 .project-card__title {
 	margin-bottom: 4px;
-	font-size: 17px;
+	font-size: 18px;
 	line-height: 1.3;
 	font-weight: 700;
 }
@@ -782,7 +782,7 @@ h1, h2, h3, p {
 .project-card__desc {
 	margin-bottom: 8px;
 	color: var(--text-muted);
-	font-size: 0.875rem;
+	font-size: 0.9375rem;
 	line-height: 1.4;
 }
 
@@ -798,7 +798,7 @@ h1, h2, h3, p {
 	border-radius: 999px;
 	background: var(--accent-soft);
 	color: var(--accent-hover);
-	font-size: 0.75rem;
+	font-size: 0.8125rem;
 	font-weight: 600;
 }
 
@@ -813,7 +813,7 @@ h1, h2, h3, p {
 	min-height: 40px;
 	padding: 6px 12px;
 	gap: 6px;
-	font-size: 0.8125rem;
+	font-size: 0.875rem;
 }
 
 @media (max-width: 560px) {
