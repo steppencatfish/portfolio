@@ -4,16 +4,17 @@
    и --accent-rgb (тот же цвет, но числами — для полупрозрачности).
    ========================================================= */
 :root {
-	--bg: #16161a;            /* фон страницы — тёмно-серый */
-	--bg-card: #1f1f25;       /* фон карточек */
-	--bg-card-hover: #25252d;
-	--border: #2e2e37;        /* тонкие рамки */
-	--text: #ececf1;          /* основной текст */
-	--text-muted: #9a9aa8;    /* второстепенный текст */
-	--accent: #ff8a3d;        /* акцентный цвет — оранжевый */
-	--accent-hover: #ffa766;
-	--accent-rgb: 255, 138, 61; /* тот же #ff8a3d, записанный числами R, G, B */
-	--on-accent: #1b1209;     /* тёмный текст на оранжевых кнопках — так лучше читается */
+	--bg: #110d1b;
+	--bg-card: #1b152a;
+	--bg-card-hover: #241937;
+	--border: #36294b;
+	--text: #f2edf9;
+	--text-muted: #b6abc7;
+	--accent: #bb8bff;
+	--accent-hover: #d3b4ff;
+	--accent-rgb: 187, 139, 255;
+	--glow-rgb: 138, 65, 255;
+	--on-accent: #1a0f2b;
 	--accent-soft: rgba(var(--accent-rgb), 0.14); /* полупрозрачный акцент для подложек */
 
 	--radius: 16px;
@@ -21,7 +22,6 @@
 	--transition: 0.25s ease;
 }
 
-/* ========== Общие стили ========== */
 /* ========== Демо галерея ========== */
 .demo-gallery .section__title {
 	margin-bottom: 18px;
@@ -245,6 +245,7 @@ body:has(.demo-gallery__dialog[open]) {
 	}
 }
 
+/* ========== Общие стили ========== */
 html {
 	scroll-behavior: smooth;
 	/* чтобы фиксированное меню не закрывало заголовок раздела при переходе по ссылке */
@@ -379,7 +380,7 @@ h1, h2, h3, p {
 	z-index: 100;
 	height: var(--header-height);
 	/* полупрозрачный тёмный фон с размытием — меню всегда отделено от страницы */
-	background: rgba(22, 22, 26, 0.75);
+	background: rgb(17 13 27 / 75%);
 	backdrop-filter: blur(12px);
 	-webkit-backdrop-filter: blur(12px);
 	border-bottom: 1px solid var(--border);
@@ -388,7 +389,7 @@ h1, h2, h3, p {
 
 /* класс добавляется скриптом, когда страницу прокрутили, — фон становится плотнее */
 .header.is-scrolled {
-	background: rgba(22, 22, 26, 0.9);
+	background: rgb(17 13 27 / 92%);
 }
 
 .header__inner {
@@ -474,9 +475,9 @@ h1, h2, h3, p {
 	/* Градиент: тёплое оранжевое пятно справа сверху, второе, слабее, — слева снизу,
 	   а под ними — фон чуть светлее и теплее остального сайта */
 	background:
-		radial-gradient(ellipse 60% 60% at 85% 25%, rgba(var(--accent-rgb), 0.30), transparent 70%),
-		radial-gradient(ellipse 55% 55% at 5% 95%, rgba(var(--accent-rgb), 0.16), transparent 70%),
-		linear-gradient(160deg, #241b18 0%, #1c181b 50%, #19171b 100%);
+		radial-gradient(ellipse 53% 76% at 83% 31%, rgba(var(--glow-rgb), 0.26), transparent 74%),
+		radial-gradient(ellipse 56% 58% at 2% 100%, rgba(var(--glow-rgb), 0.13), transparent 75%),
+		linear-gradient(155deg, #191028, var(--bg) 74%);
 	border-bottom: 1px solid var(--border);
 }
 
@@ -513,7 +514,7 @@ h1, h2, h3, p {
 	text-align: center;
 }
 
-/* Круг с фото: рамка, оранжевое кольцо и свечение — на обёртке,
+/* Круг с фото: рамка, фиолетовое кольцо и свечение — на обёртке,
    а всё, что выходит за круг, обрезается (overflow: hidden) */
 .hero__photo {
 	position: relative;
@@ -524,8 +525,8 @@ h1, h2, h3, p {
 	border-radius: 50%;
 	border: 3px solid var(--bg-card);
 	box-shadow:
-		0 0 0 2px var(--accent),                 /* тонкое оранжевое кольцо */
-		0 0 60px 12px rgba(var(--accent-rgb), 0.25); /* мягкое свечение вокруг */
+		0 0 0 1px var(--accent),
+		0 10px 56px rgba(var(--glow-rgb), 0.34);
 	/* фото прижато к нижнему краю круга */
 	display: flex;
 	align-items: flex-end;
@@ -575,6 +576,10 @@ h1, h2, h3, p {
 	letter-spacing: -0.03em;
 }
 
+.hero__title .nowrap {
+	color: var(--accent-hover);
+}
+
 .hero__subtitle {
 	margin-bottom: 36px;
 	color: var(--text-muted);
@@ -590,7 +595,7 @@ h1, h2, h3, p {
 
 /* ========== Разделы ========== */
 .section {
-	--section-padding: 79px;
+	--section-padding: 39.5px;
 	padding: var(--section-padding) 0;
 }
 
@@ -923,7 +928,18 @@ h1, h2, h3, p {
 .contact__value {
 	color: var(--text-muted);
 	font-size: 15px;
-	overflow-wrap: anywhere; /* длинная почта переносится, а не вылезает за край */
+	overflow-wrap: anywhere;
+}
+
+.contact--email .contact__value {
+	white-space: nowrap;
+}
+
+@media (max-width: 380px) {
+	.contact--email {
+		gap: 10px;
+		padding-inline: 12px;
+	}
 }
 
 /* Главная кнопка — Telegram: крупнее и в акцентном цвете */
@@ -971,6 +987,14 @@ h1, h2, h3, p {
 	text-align: center;
 }
 
+.footer__disclaimer {
+	display: grid;
+	gap: 6px;
+	max-width: 95ch;
+	margin-top: 34px;
+	line-height: 1.5;
+}
+
 .footer__links {
 	display: flex;
 	flex-wrap: wrap;
@@ -987,14 +1011,6 @@ h1, h2, h3, p {
 }
 
 /* ========== Появление блоков при прокрутке ========== */
-.footer__disclaimer {
-	display: grid;
-	gap: 6px;
-	max-width: 95ch;
-	margin-top: 34px;
-	line-height: 1.5;
-}
-
 .reveal-ready .reveal {
 	opacity: 0;
 	transform: translateY(24px);
@@ -1072,7 +1088,7 @@ h1, h2, h3, p {
 	}
 
 	.section {
-		--section-padding: 67.5px;
+		--section-padding: 33.75px;
 	}
 }
 
@@ -1107,7 +1123,7 @@ h1, h2, h3, p {
 /* ========== Компьютер (от 1024px) ========== */
 @media (min-width: 1024px) {
 	.section {
-		--section-padding: 100px;
+		--section-padding: 50px;
 	}
 
 	.hero__inner {
@@ -1134,7 +1150,7 @@ h1, h2, h3, p {
 	}
 
 	.contacts {
-		grid-template-columns: repeat(4, 1fr);
+		grid-template-columns: max-content repeat(3, minmax(0, 1fr));
 	}
 }
 
