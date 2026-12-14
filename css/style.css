@@ -930,7 +930,7 @@ h1, h2, h3, p {
 	display: grid;
 	gap: 6px;
 	max-width: 95ch;
-	margin-top: 42px;
+	margin-top: 34px;
 	line-height: 1.5;
 }
 
