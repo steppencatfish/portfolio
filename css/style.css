@@ -898,7 +898,7 @@ h1, h2, h3, p {
 	display: grid;
 	gap: 6px;
 	max-width: 95ch;
-	margin-top: 26px;
+	margin-top: 42px;
 	font-size: 0.75rem;
 	line-height: 1.5;
 }
