@@ -65,6 +65,8 @@ if (gallery) {
 	const caption = gallery.querySelector('#demo-gallery-caption');
 	let selected = -1;
 	let swipeStart = null;
+	let stackAnimations = [];
+	const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 	function selectDemo(index) {
 		selected = (index + cards.length) % cards.length;
@@ -82,6 +84,10 @@ if (gallery) {
 	function stepStack(direction) {
 		const card = direction > 0 ? stack.firstElementChild : stack.lastElementChild;
 		const restoreFocus = document.activeElement === card;
+		const shouldAnimate = !reducedMotion.matches;
+		const startPositions = shouldAnimate ? cards.map((item) => item.getBoundingClientRect()) : [];
+		stackAnimations.forEach((animation) => animation.cancel());
+		stackAnimations = [];
 
 		if (direction > 0) {
 			stack.append(card);
@@ -90,6 +96,21 @@ if (gallery) {
 		}
 
 		if (restoreFocus) card.focus({ preventScroll: true });
+		if (!shouldAnimate) return;
+
+		const endPositions = cards.map((item) => item.getBoundingClientRect());
+		stackAnimations = cards.map((item, index) => {
+			const x = startPositions[index].left - endPositions[index].left;
+			const y = startPositions[index].top - endPositions[index].top;
+			const start = { transform: `translate(${x}px, ${y}px)` };
+			const end = { transform: 'translate(0, 0)' };
+			const frames = item === card ? [
+				{ ...start, zIndex: 4 },
+				{ transform: `translate(${x * 0.45}px, ${y * 0.4 - 28}px)`, zIndex: 4, offset: 0.5 },
+				{ ...end, zIndex: direction > 0 ? 4 : 0 },
+			] : [start, end];
+			return item.animate(frames, { duration: 380, easing: 'ease-in-out' });
+		});
 	}
 
 	cards.forEach((card, index) => {
