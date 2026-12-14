@@ -104,12 +104,24 @@ if (gallery) {
 			const y = startPositions[index].top - endPositions[index].top;
 			const start = { transform: `translate(${x}px, ${y}px)` };
 			const end = { transform: 'translate(0, 0)' };
-			const frames = item === card ? [
+			const timing = { duration: 380, easing: 'ease-in-out' };
+			if (item !== card) return item.animate([start, end], timing);
+
+			if (direction < 0) {
+				const overlap = { transform: `translate(${x * 0.45}px, ${y * 0.4 + 8}px)`, offset: 0.55 };
+				return item.animate([
+					{ ...start, zIndex: 4 },
+					{ ...overlap, zIndex: 4 },
+					{ ...overlap, zIndex: -1 },
+					{ ...end, zIndex: -1 },
+				], timing);
+			}
+
+			return item.animate([
 				{ ...start, zIndex: 4 },
 				{ transform: `translate(${x * 0.45}px, ${y * 0.4 - 28}px)`, zIndex: 4, offset: 0.5 },
-				{ ...end, zIndex: direction > 0 ? 4 : 0 },
-			] : [start, end];
-			return item.animate(frames, { duration: 380, easing: 'ease-in-out' });
+				{ ...end, zIndex: 4 },
+			], timing);
 		});
 	}
 
