@@ -27,6 +27,11 @@
 	margin-bottom: 18px;
 }
 
+.gallery-loading .demo-gallery__stack,
+.gallery-loading .demo-gallery__footer .demo-gallery__actions {
+	visibility: hidden;
+}
+
 .demo-gallery__stack {
 	--photo-width: min(54cqw, 520px);
 	--photo-height: clamp(152px, 32vw, 340px);

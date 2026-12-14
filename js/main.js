@@ -74,6 +74,13 @@ if (gallery) {
 	const stackDuration = 490;
 	const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
+	const thumbnails = [...stack.querySelectorAll('img')];
+	stack.setAttribute('aria-busy', 'true');
+	Promise.allSettled(thumbnails.map((image) => image.decode())).then(() => {
+		stack.removeAttribute('aria-busy');
+		document.documentElement.classList.remove('gallery-loading');
+	});
+
 	function selectDemo(index) {
 		selected = (index + cards.length) % cards.length;
 		const image = cards[selected].querySelector('img');
