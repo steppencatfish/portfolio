@@ -894,6 +894,15 @@ h1, h2, h3, p {
 }
 
 /* ========== Появление блоков при прокрутке ========== */
+.footer__disclaimer {
+	display: grid;
+	gap: 6px;
+	max-width: 95ch;
+	margin-top: 26px;
+	font-size: 0.75rem;
+	line-height: 1.5;
+}
+
 .reveal-ready .reveal {
 	opacity: 0;
 	transform: translateY(24px);
