@@ -36,6 +36,7 @@
 	height: calc(var(--photo-height) + 46px);
 	margin-bottom: 14px;
 	isolation: isolate;
+	overflow-x: clip;
 	touch-action: pan-y pinch-zoom;
 }
 

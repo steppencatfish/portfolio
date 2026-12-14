@@ -64,7 +64,6 @@ if (gallery) {
 	const preview = gallery.querySelector('.demo-gallery__preview');
 	const caption = gallery.querySelector('#demo-gallery-caption');
 	const stackCount = gallery.querySelector('.demo-gallery__count');
-	const mobileDeck = window.matchMedia('(max-width: 560px)');
 	let stackSwipe = null;
 	let ignoreSwipeClick = false;
 	stackCount.textContent = `1 / ${cards.length}`;
@@ -90,7 +89,7 @@ if (gallery) {
 		const card = direction > 0 ? stack.firstElementChild : stack.lastElementChild;
 		const restoreFocus = document.activeElement === card;
 		const shouldAnimate = !reducedMotion.matches;
-		const startPositions = shouldAnimate ? cards.map((item) => item.getBoundingClientRect()) : [];
+		const startPositions = shouldAnimate ? cards.map((item) => item.getBoundingClientRect().left) : [];
 		stackAnimations.forEach((animation) => animation.cancel());
 		stackAnimations = [];
 
@@ -105,18 +104,29 @@ if (gallery) {
 		if (restoreFocus) card.focus({ preventScroll: true });
 		if (!shouldAnimate) return;
 
-		const endPositions = cards.map((item) => item.getBoundingClientRect());
+		const endPositions = cards.map((item) => item.getBoundingClientRect().left);
+		const rightEdge = stack.getBoundingClientRect().right;
+		const advancing = direction > 0;
 		stackAnimations = cards.map((item, index) => {
-			const x = startPositions[index].left - endPositions[index].left;
-			const y = startPositions[index].top - endPositions[index].top;
-			const start = { transform: `translate(${x}px, ${y}px)` };
-			const end = { transform: 'translate(0, 0)' };
-			const frames = item === card ? [
-				{ ...start, zIndex: 4 },
-				{ transform: `translate(${x * 0.45}px, ${y * 0.4 - (mobileDeck.matches ? 0 : 28)}px)`, zIndex: 4, offset: 0.5 },
-				{ ...end, zIndex: direction > 0 ? 4 : 0 },
-			] : [start, end];
-			return item.animate(frames, { duration: 380, easing: 'ease-in-out' });
+			const start = { transform: `translateX(${startPositions[index] - endPositions[index]}px)` };
+			const end = { transform: 'translateX(0)' };
+			if (item !== card) {
+				return item.animate([start, end], { duration: 560, easing: 'ease-in-out' });
+			}
+
+			// Меняем порядок слоёв в момент, когда карточка целиком скрыта за правым краем.
+			const exit = {
+				transform: `translateX(${rightEdge - endPositions[index]}px)`,
+				offset: advancing ? 0.58 : 0.42,
+			};
+			const startLayer = advancing ? -1 : 4;
+			const endLayer = advancing ? 4 : -1;
+			return item.animate([
+				{ ...start, zIndex: startLayer, easing: 'ease-in' },
+				{ ...exit, zIndex: startLayer },
+				{ ...exit, zIndex: endLayer, easing: 'ease-out' },
+				{ ...end, zIndex: endLayer },
+			], { duration: 560 });
 		});
 	}
 
