@@ -108,13 +108,14 @@ if (gallery) {
 			if (item !== card) return item.animate([start, end], timing);
 
 			if (direction < 0) {
-				const overlap = { transform: `translate(${x * 0.45}px, ${y * 0.4 + 8}px)`, offset: 0.55 };
+				const image = item.querySelector('img').getBoundingClientRect();
+				const exit = { transform: `translate(${-image.right}px, 0)`, offset: 0.68 };
 				return item.animate([
-					{ ...start, zIndex: 4 },
-					{ ...overlap, zIndex: 4 },
-					{ ...overlap, zIndex: -1 },
+					{ ...start, zIndex: 4, easing: 'ease-in' },
+					{ ...exit, zIndex: 4 },
+					{ ...exit, zIndex: -1, easing: 'ease-out' },
 					{ ...end, zIndex: -1 },
-				], timing);
+				], { duration: 680 });
 			}
 
 			return item.animate([
