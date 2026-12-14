@@ -110,12 +110,13 @@
 
 .demo-disclaimer {
 	max-width: 95ch;
+	margin-top: 6px;
 	color: var(--text-muted);
 	line-height: 1.5;
 }
 
 .projects + .demo-disclaimer {
-	margin-top: 14px;
+	margin-top: 20px;
 }
 
 .demo-gallery__count {
