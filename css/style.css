@@ -61,7 +61,8 @@
 	flex: 0 0 var(--photo-width);
 }
 
-.demo-gallery__card img {
+.demo-gallery__card img,
+.gallery-loading .demo-gallery__card::before {
 	position: absolute;
 	inset: 0 auto auto 0;
 	width: var(--photo-width);
@@ -70,9 +71,17 @@
 	border: 1px solid rgba(255, 255, 255, 0.29);
 	border-radius: 12px;
 	background: var(--bg-card);
+	pointer-events: none;
+}
+
+.gallery-loading .demo-gallery__card::before {
+	content: '';
+	visibility: visible;
+}
+
+.demo-gallery__card img {
 	object-fit: cover;
 	object-position: center top;
-	pointer-events: none;
 	transform: translateY(0);
 	transition: transform 220ms ease, border-color 220ms ease;
 }
